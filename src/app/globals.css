@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F6F6F6;
+  --foreground: #111111;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3D Perspective Card Tilt Effects */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.hero-3d-card-main {
+  transform: perspective(1000px) rotateY(-4deg) rotateX(2deg);
+  box-shadow: 
+    -12px 24px 50px -10px rgba(0, 0, 0, 0.12),
+    0 10px 20px -5px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-3d-card-main:hover {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-6px) scale(1.02);
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.18),
+    0 18px 36px -18px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.hero-3d-card-secondary {
+  transform: perspective(1000px) rotateY(6deg) rotateX(-2deg);
+  box-shadow: 
+    12px 20px 40px -10px rgba(0, 0, 0, 0.1),
+    0 8px 16px -4px rgba(0, 0, 0, 0.03),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-3d-card-secondary:hover {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-6px) scale(1.03);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.16),
+    0 12px 24px -8px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* Folira signature tilted profile card */
+.folira-tilted-profile-card {
+  transform: perspective(1200px) rotate(-3.5deg);
+  box-shadow: 
+    0 24px 60px -15px rgba(0, 0, 0, 0.16),
+    0 10px 25px -5px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folira-tilted-profile-card:hover {
+  transform: perspective(1200px) rotate(0deg) translateY(-8px) scale(1.01);
+  box-shadow: 
+    0 35px 80px -15px rgba(0, 0, 0, 0.22),
+    0 15px 35px -5px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+/* Folira clean card with 3D tactile elevation */
+.folira-white-card {
+  background: #FFFFFF;
+  border: 1px solid #ECECEC;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.folira-white-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  border-color: #DCDCDC;
+}
+
+/* Continuous Marquee Animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-loop {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee-loop:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth Gallery Slide & Crossfade Transitions */
+@keyframes gallery-enter-next {
+  0% {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gallery-enter-prev {
+  0% {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gallery-exit-next {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-36px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes gallery-exit-prev {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0) scale(0.985);
+  }
+}
+
+@keyframes gallery-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-gallery-enter-next {
+  animation: gallery-enter-next 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gallery-enter-prev {
+  animation: gallery-enter-prev 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gallery-exit-next {
+  animation: gallery-exit-next 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gallery-exit-prev {
+  animation: gallery-exit-prev 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gallery-progress {
+  animation: gallery-progress 5s linear forwards;
+}
+
+/* Hide clunky native scrollbars while preserving horizontal scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
